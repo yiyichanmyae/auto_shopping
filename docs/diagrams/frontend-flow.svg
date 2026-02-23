@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="900" viewBox="0 0 1300 900">
+  <defs>
+    <style>
+      .title { font: 700 32px 'Arial', sans-serif; fill: #102a43; }
+      .boxTitle { font: 700 17px 'Arial', sans-serif; fill: #1f2937; }
+      .text { font: 500 13px 'Arial', sans-serif; fill: #334155; }
+      .note { font: 600 12px 'Arial', sans-serif; fill: #475569; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="1300" height="900" fill="#f8fafc"/>
+  <text x="50" y="60" class="title">Frontend User Journey Flow</text>
+
+  <rect x="60" y="120" width="230" height="100" rx="12" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+  <text x="80" y="155" class="boxTitle">Landing / Hero</text>
+  <text x="80" y="180" class="text">Load categories + items</text>
+
+  <rect x="360" y="120" width="240" height="100" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="380" y="155" class="boxTitle">Search Session</text>
+  <text x="380" y="180" class="text">AI search + category filter</text>
+
+  <rect x="670" y="120" width="250" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="690" y="155" class="boxTitle">Item Grid Interaction</text>
+  <text x="690" y="180" class="text">Like / Add to Cart actions</text>
+
+  <rect x="990" y="120" width="250" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="1010" y="155" class="boxTitle">Behavior Logging</text>
+  <text x="1010" y="180" class="text">POST /interactions</text>
+
+  <line x1="290" y1="170" x2="360" y2="170" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="170" x2="670" y2="170" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="920" y1="170" x2="990" y2="170" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="120" y="330" width="280" height="120" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="140" y="365" class="boxTitle">Recommendation Rail</text>
+  <text x="140" y="390" class="text">Refresh personalized picks</text>
+  <text x="140" y="412" class="text">POST /recommendations/{id}/refresh</text>
+
+  <rect x="500" y="330" width="280" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="520" y="365" class="boxTitle">Cart Session</text>
+  <text x="520" y="390" class="text">Aggregate selected products</text>
+  <text x="520" y="412" class="text">Render total and payment options</text>
+
+  <rect x="880" y="330" width="300" height="120" rx="12" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+  <text x="900" y="365" class="boxTitle">Checkout + Payment</text>
+  <text x="900" y="390" class="text">Create order + pay via visa/mastercard/qr</text>
+  <text x="900" y="412" class="text">Immediate confirmation returned</text>
+
+  <line x1="400" y1="390" x2="500" y2="390" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="780" y1="390" x2="880" y2="390" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="560" width="300" height="120" rx="12" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/>
+  <text x="200" y="595" class="boxTitle">Order Tracking Panel</text>
+  <text x="200" y="620" class="text">Patch status updates (e.g., shipped)</text>
+  <text x="200" y="642" class="text">Display tracking event timeline</text>
+
+  <rect x="560" y="560" width="300" height="120" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="580" y="595" class="boxTitle">Notification Feedback</text>
+  <text x="580" y="620" class="text">Flush queued notifications</text>
+  <text x="580" y="642" class="text">Show status banner to user</text>
+
+  <rect x="940" y="560" width="260" height="120" rx="12" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+  <text x="960" y="595" class="boxTitle">Continuous Loop</text>
+  <text x="960" y="620" class="text">New interactions improve next recs</text>
+  <text x="960" y="642" class="text">Scheduler keeps system fresh</text>
+
+  <line x1="480" y1="620" x2="560" y2="620" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="860" y1="620" x2="940" y2="620" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <line x1="1070" y1="680" x2="1070" y2="760" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1070" y1="760" x2="170" y2="760" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="170" y1="760" x2="170" y2="220" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <text x="50" y="845" class="note">UI implementation file focus: frontend/src/pages/App.jsx, frontend/src/components/Header.jsx, frontend/src/components/ItemCard.jsx, frontend/src/styles/app.css</text>
+</svg>

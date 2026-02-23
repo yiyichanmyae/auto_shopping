@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+  <defs>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #1f2937; }
+      .head { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .txt { font: 500 12px Arial, sans-serif; fill: #334155; }
+      .step { font: 600 12px Arial, sans-serif; fill: #1e293b; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="980" fill="#f8fafc"/>
+  <text x="40" y="60" class="title">Backend Runtime Sequence Diagram</text>
+
+  <rect x="80" y="100" width="180" height="44" rx="8" fill="#cffafe" stroke="#0891b2"/>
+  <text x="125" y="128" class="head">Frontend</text>
+
+  <rect x="340" y="100" width="180" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="374" y="128" class="head">FastAPI Routes</text>
+
+  <rect x="600" y="100" width="220" height="44" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="643" y="128" class="head">Service Layer</text>
+
+  <rect x="900" y="100" width="190" height="44" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="945" y="128" class="head">Database</text>
+
+  <rect x="1170" y="100" width="220" height="44" rx="8" fill="#fae8ff" stroke="#9333ea"/>
+  <text x="1218" y="128" class="head">LLM / NCF / SMTP</text>
+
+  <line x1="170" y1="160" x2="170" y2="910" stroke="#94a3b8" stroke-dasharray="6,6"/>
+  <line x1="430" y1="160" x2="430" y2="910" stroke="#94a3b8" stroke-dasharray="6,6"/>
+  <line x1="710" y1="160" x2="710" y2="910" stroke="#94a3b8" stroke-dasharray="6,6"/>
+  <line x1="995" y1="160" x2="995" y2="910" stroke="#94a3b8" stroke-dasharray="6,6"/>
+  <line x1="1280" y1="160" x2="1280" y2="910" stroke="#94a3b8" stroke-dasharray="6,6"/>
+
+  <text x="40" y="200" class="step">1. Search Session</text>
+  <line x1="170" y1="220" x2="430" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="220" y="212" class="txt">GET /api/search</text>
+  <line x1="430" y1="240" x2="710" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="505" y="233" class="txt">search_service</text>
+  <line x1="710" y1="260" x2="995" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="790" y="253" class="txt">candidate query</text>
+  <line x1="710" y1="280" x2="1280" y2="280" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="910" y="273" class="txt">judge_match (LLM/heuristic)</text>
+  <line x1="710" y1="300" x2="430" y2="300" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="430" y1="320" x2="170" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="40" y="370" class="step">2. Interaction + Recommendation Session</text>
+  <line x1="170" y1="390" x2="430" y2="390" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="205" y="382" class="txt">POST /api/interactions</text>
+  <line x1="430" y1="410" x2="995" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="610" y="403" class="txt">persist behavior event</text>
+  <line x1="170" y1="440" x2="430" y2="440" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="190" y="432" class="txt">POST /api/recommendations/{user}/refresh</text>
+  <line x1="430" y1="460" x2="710" y2="460" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="710" y1="480" x2="995" y2="480" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="786" y="472" class="txt">load interactions/items</text>
+  <line x1="710" y1="500" x2="1280" y2="500" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="900" y="492" class="txt">NCF predict + LLM blend</text>
+  <line x1="710" y1="520" x2="995" y2="520" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="825" y="512" class="txt">write recommendations</text>
+  <line x1="430" y1="540" x2="170" y2="540" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="40" y="600" class="step">3. Checkout + Notification Session</text>
+  <line x1="170" y1="620" x2="430" y2="620" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="208" y="612" class="txt">POST /api/orders</text>
+  <line x1="430" y1="640" x2="710" y2="640" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="710" y1="660" x2="995" y2="660" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="786" y="652" class="txt">orders + lines + tracking</text>
+  <line x1="170" y1="690" x2="430" y2="690" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="208" y="682" class="txt">POST /api/orders/{id}/pay</text>
+  <line x1="430" y1="710" x2="710" y2="710" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="710" y1="730" x2="995" y2="730" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="768" y="722" class="txt">payment + status update</text>
+  <line x1="710" y1="750" x2="1280" y2="750" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="900" y="742" class="txt">should_send_email policy</text>
+  <line x1="710" y1="770" x2="995" y2="770" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="822" y="762" class="txt">queue notifications</text>
+
+  <text x="40" y="835" class="step">4. Scheduler Session (background)</text>
+  <line x1="710" y1="855" x2="995" y2="855" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="780" y="847" class="txt">refresh recs / flush queue</text>
+  <line x1="710" y1="875" x2="1280" y2="875" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="900" y="867" class="txt">train NCF + send SMTP</text>
+</svg>

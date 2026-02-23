@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="980" viewBox="0 0 1300 980">
+  <defs>
+    <style>
+      .title { font: 700 32px 'Arial', sans-serif; fill: #102a43; }
+      .boxTitle { font: 700 17px 'Arial', sans-serif; fill: #102a43; }
+      .text { font: 500 13px 'Arial', sans-serif; fill: #334e68; }
+      .small { font: 600 12px 'Arial', sans-serif; fill: #486581; }
+    </style>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#486581" />
+    </marker>
+  </defs>
+
+  <rect width="1300" height="980" fill="#f8fafc" />
+  <text x="50" y="60" class="title">Backend Session Flow</text>
+
+  <rect x="50" y="110" rx="14" ry="14" width="370" height="140" fill="#e6fffa" stroke="#2c7a7b" stroke-width="2"/>
+  <text x="74" y="145" class="boxTitle">Session 1: Catalog + Identity</text>
+  <text x="74" y="172" class="text">Endpoints: /auth, /categories, /items</text>
+  <text x="74" y="194" class="text">Data: users, categories, items</text>
+  <text x="74" y="216" class="text">Purpose: base data for all later sessions</text>
+
+  <rect x="470" y="110" rx="14" ry="14" width="370" height="140" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="494" y="145" class="boxTitle">Session 2: Search + LLM Judge</text>
+  <text x="494" y="172" class="text">Endpoint: /search</text>
+  <text x="494" y="194" class="text">Candidate retrieval + LLM/heuristic scoring</text>
+  <text x="494" y="216" class="text">Purpose: intent-aware discovery</text>
+
+  <rect x="890" y="110" rx="14" ry="14" width="360" height="140" fill="#fffaf0" stroke="#b7791f" stroke-width="2"/>
+  <text x="914" y="145" class="boxTitle">Session 3: Interaction Capture</text>
+  <text x="914" y="172" class="text">Endpoint: /interactions</text>
+  <text x="914" y="194" class="text">Events: view/click/like/purchase/search</text>
+  <text x="914" y="216" class="text">Purpose: learning signal pipeline</text>
+
+  <rect x="50" y="330" rx="14" ry="14" width="370" height="170" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+  <text x="74" y="365" class="boxTitle">Session 4: Recommendation Serving</text>
+  <text x="74" y="392" class="text">Endpoints: /recommendations/*</text>
+  <text x="74" y="414" class="text">Hybrid score = Collaborative + LLM + NCF</text>
+  <text x="74" y="436" class="text">Writes recommendation rows with reason text</text>
+  <text x="74" y="458" class="text">Purpose: personalized item ranking</text>
+
+  <rect x="470" y="330" rx="14" ry="14" width="370" height="170" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+  <text x="494" y="365" class="boxTitle">Session 5: NCF Training</text>
+  <text x="494" y="392" class="text">Endpoints: /admin/ncf/train, /admin/ncf/info</text>
+  <text x="494" y="414" class="text">Build implicit dataset + negative sampling</text>
+  <text x="494" y="436" class="text">Train PyTorch model and persist checkpoint</text>
+  <text x="494" y="458" class="text">Purpose: learned collaborative representations</text>
+
+  <rect x="890" y="330" rx="14" ry="14" width="360" height="170" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+  <text x="914" y="365" class="boxTitle">Session 6: Order Lifecycle</text>
+  <text x="914" y="392" class="text">Endpoints: /orders, /pay, /status</text>
+  <text x="914" y="414" class="text">Methods: visa/mastercard/qr</text>
+  <text x="914" y="436" class="text">Tracks transitions: created->confirmed->shipped</text>
+  <text x="914" y="458" class="text">Purpose: transactional flow + tracking history</text>
+
+  <rect x="50" y="610" rx="14" ry="14" width="370" height="170" fill="#f0f9ff" stroke="#0c4a6e" stroke-width="2"/>
+  <text x="74" y="645" class="boxTitle">Session 7: Notification Pipeline</text>
+  <text x="74" y="672" class="text">Endpoint: /notifications/flush</text>
+  <text x="74" y="694" class="text">Queue email intents + policy decision via LLM</text>
+  <text x="74" y="716" class="text">SMTP send or mock mode fallback</text>
+  <text x="74" y="738" class="text">Purpose: reliable async communication</text>
+
+  <rect x="470" y="610" rx="14" ry="14" width="370" height="170" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
+  <text x="494" y="645" class="boxTitle">Session 8: Scheduler Operations</text>
+  <text x="494" y="672" class="text">Endpoints: /admin/scheduler, /admin/scheduler/run</text>
+  <text x="494" y="694" class="text">Jobs: train_ncf, refresh_recommendations, flush_notifications</text>
+  <text x="494" y="716" class="text">Runs automatically via app lifespan startup</text>
+  <text x="494" y="738" class="text">Purpose: continuous freshness</text>
+
+  <rect x="890" y="610" rx="14" ry="14" width="360" height="170" fill="#ecfeff" stroke="#0f766e" stroke-width="2"/>
+  <text x="914" y="645" class="boxTitle">Session 9: MCP/Agent Control</text>
+  <text x="914" y="672" class="text">mcp/server.py (stdio transport)</text>
+  <text x="914" y="694" class="text">Wraps backend APIs as agent tools</text>
+  <text x="914" y="716" class="text">Supports external orchestration clients</text>
+  <text x="914" y="738" class="text">Purpose: autonomous tool-driven workflows</text>
+
+  <line x1="420" y1="180" x2="470" y2="180" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="840" y1="180" x2="890" y2="180" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+
+  <line x1="1070" y1="250" x2="1070" y2="330" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="655" y1="250" x2="655" y2="330" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="235" y1="250" x2="235" y2="330" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+
+  <line x1="1070" y1="500" x2="1070" y2="610" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="655" y1="500" x2="655" y2="610" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="235" y1="500" x2="235" y2="610" stroke="#486581" stroke-width="3" marker-end="url(#arr)"/>
+
+  <text x="60" y="900" class="small">Core principle: session outputs become persistent inputs for later sessions (especially interactions -> NCF/recommendations -> notifications).</text>
+</svg>

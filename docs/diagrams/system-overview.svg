@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      .title { font: 700 34px 'Arial', sans-serif; fill: #1b1f24; }
+      .subtitle { font: 500 16px 'Arial', sans-serif; fill: #425466; }
+      .boxTitle { font: 700 18px 'Arial', sans-serif; fill: #102a43; }
+      .boxText { font: 500 14px 'Arial', sans-serif; fill: #334e68; }
+      .label { font: 600 13px 'Arial', sans-serif; fill: #243b53; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#486581" />
+    </marker>
+  </defs>
+
+  <rect width="1400" height="900" fill="#f7fafc" />
+  <text x="60" y="70" class="title">Auto Shopping Agent System Flow</text>
+  <text x="60" y="100" class="subtitle">From user actions to personalization, checkout, and MCP-driven agent operations</text>
+
+  <rect x="70" y="170" rx="16" ry="16" width="270" height="150" fill="#e6fffa" stroke="#2c7a7b" stroke-width="2" />
+  <text x="95" y="205" class="boxTitle">Frontend (React)</text>
+  <text x="95" y="235" class="boxText">Catalog / Search / Cart</text>
+  <text x="95" y="258" class="boxText">Recommendation UI</text>
+  <text x="95" y="281" class="boxText">Checkout + Tracking Views</text>
+
+  <rect x="430" y="140" rx="16" ry="16" width="420" height="230" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" />
+  <text x="455" y="176" class="boxTitle">Backend API (FastAPI)</text>
+  <text x="455" y="205" class="boxText">Auth / Catalog / Search / Interactions</text>
+  <text x="455" y="228" class="boxText">Recommendations / Orders / Payments</text>
+  <text x="455" y="251" class="boxText">Tracking / Notifications / Admin Ops</text>
+  <text x="455" y="274" class="boxText">Scheduler + Service Layer</text>
+
+  <rect x="940" y="170" rx="16" ry="16" width="360" height="150" fill="#fffaf0" stroke="#b7791f" stroke-width="2" />
+  <text x="965" y="205" class="boxTitle">MCP Server (Python)</text>
+  <text x="965" y="235" class="boxText">Tool wrappers over Backend APIs</text>
+  <text x="965" y="258" class="boxText">Search / Recs / Orders / Jobs</text>
+  <text x="965" y="281" class="boxText">Used by Claude / Cursor agents</text>
+
+  <rect x="430" y="430" rx="16" ry="16" width="420" height="190" fill="#f0fff4" stroke="#2f855a" stroke-width="2" />
+  <text x="455" y="466" class="boxTitle">Database (SQLAlchemy + SQLite/Postgres)</text>
+  <text x="455" y="495" class="boxText">Users, Categories, Items</text>
+  <text x="455" y="518" class="boxText">Interactions, Recommendations</text>
+  <text x="455" y="541" class="boxText">Orders, Lines, Payments, Tracking Events</text>
+  <text x="455" y="564" class="boxText">Email Notifications Queue</text>
+
+  <rect x="940" y="430" rx="16" ry="16" width="360" height="190" fill="#faf5ff" stroke="#6b46c1" stroke-width="2" />
+  <text x="965" y="466" class="boxTitle">Intelligence + Delivery Integrations</text>
+  <text x="965" y="495" class="boxText">LLM API: query-match + email policy</text>
+  <text x="965" y="518" class="boxText">NCF Model (PyTorch checkpoint)</text>
+  <text x="965" y="541" class="boxText">SMTP Provider (or mock send mode)</text>
+  <text x="965" y="564" class="boxText">Background scheduler job execution</text>
+
+  <line x1="340" y1="245" x2="430" y2="245" stroke="#486581" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="350" y="230" class="label">HTTP REST</text>
+
+  <line x1="850" y1="245" x2="940" y2="245" stroke="#486581" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="860" y="230" class="label">Tool calls</text>
+
+  <line x1="640" y1="370" x2="640" y2="430" stroke="#486581" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="655" y="402" class="label">Read / Write</text>
+
+  <line x1="850" y1="530" x2="940" y2="530" stroke="#486581" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="860" y="515" class="label">LLM / SMTP / NCF</text>
+
+  <line x1="850" y1="295" x2="940" y2="430" stroke="#486581" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="860" y="370" class="label">Scheduled jobs</text>
+
+  <rect x="70" y="430" rx="16" ry="16" width="270" height="190" fill="#fff5f5" stroke="#c53030" stroke-width="2" />
+  <text x="95" y="466" class="boxTitle">Business Sessions</text>
+  <text x="95" y="495" class="boxText">1. Discovery/Search</text>
+  <text x="95" y="518" class="boxText">2. Behavior Tracking</text>
+  <text x="95" y="541" class="boxText">3. Recommendation Refresh</text>
+  <text x="95" y="564" class="boxText">4. Checkout + Status Updates</text>
+  <text x="95" y="587" class="boxText">5. Email Notification Lifecycle</text>
+
+  <line x1="340" y1="530" x2="430" y2="530" stroke="#486581" stroke-width="3" marker-end="url(#arrow)" />
+</svg>
